@@ -50,3 +50,13 @@ void main()
     ourCoords =vec2(aCoords.x,aCoords.y);
 }
 </pre>
+
+# 法线的位移
+
+法线在移动时，所使用的矩阵是：模型矩阵左上角的逆矩阵的转置矩阵(不等比缩放时必用)
+
+注意 inverse 逆矩阵计算 消耗很大 避免在Shader中使用
+
+<pre>
+NormalWS = mat3(transpose(inverse(model))) * aNormal;
+</pre>
